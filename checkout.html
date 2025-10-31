@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>A&S | Online Store</title>
+    <link
+      rel="icon"
+      href="img/360_F_402522785_aTHH160ugGcfLzww8RkeMYZPxKXuqTBG.webp"
+    />
+    <!-- File Css -->
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+    />
+    <link rel="stylesheet" href="/master.css" />
+  </head>
+  <body>
+    <div class="cart">
+      <div class="top_cart">
+        <h3>Cart Items : <span class="count_item_cart">0</span></h3>
+        <span onclick="Open_Close_Cart()" class="close_cart"
+          ><i class="fa-regular fa-circle-xmark"></i
+        ></span>
+      </div>
+      <div class="items_in_cart" id="cart_items"></div>
+      <div class="bottom_cart">
+        <div class="total">
+          <p>subtotal</p>
+          <p class="price_cart_total">$0</p>
+        </div>
+        <div class="button_cart">
+          <a href="#" class="btn_cart btn">Checkout</a>
+          <span onclick="Open_Close_Cart()" class="btn_cart trans_bg btn"
+            >Shop More</span
+          >
+        </div>
+      </div>
+    </div>
+    <header>
+      <div class="top_header">
+        <div class="container">
+          <a href="#" class="logo"><img src="/img/images.png" alt="" /></a>
+          <form action="" class="search_box">
+            <div class="select_box">
+              <select id="category" name="category">
+                <option value="All Categories">All Categories</option>
+
+                <option value="Electronics & Digita">
+                  Electronics & Digita
+                </option>
+
+                <option value="Phones & Tablet">Phones & Tablet</option>
+
+                <option value="Fashion & Clothings">Fashion & Clothings</option>
+
+                <option value="Television & Monitor">
+                  Television & Monitor
+                </option>
+
+                <option value="Jewelry & Watches">Jewelry & Watches</option>
+
+                <option value="Washing Machine">Washing Machine</option>
+
+                <option value="Toys & Hobbies">Toys & Hobbies</option>
+              </select>
+            </div>
+            <input
+              type="text"
+              name="search"
+              id="search"
+              placeholder="Search For Products"
+              required
+            />
+            <button type="submit">
+              <i class="fa-solid fa-magnifying-glass"></i>
+            </button>
+          </form>
+          <div class="header_icons">
+            <div class="icon">
+              <a href="#">
+                <i class="fa-regular fa-heart" style="color: #d8d9d8"></i>
+                <span class="count count_favourite">0</span>
+              </a>
+            </div>
+            <div onclick="Open_Close_Cart()" class="icon">
+              <a href="#">
+                <i class="fa-solid fa-cart-shopping" style="color: #d8d9d8"></i>
+                <span class="count count_item_header">0</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="bottom_header">
+        <div class="container">
+          <nav>
+            <span onclick="open_menu()" class="open_menu"
+              ><i class="fa-solid fa-bars"></i
+            ></span>
+            <div class="category_nav">
+              <div onclick="Open_Categ_list()" class="category_btn">
+                <i class="fa-solid fa-bars"></i>
+                <p>Browse Category</p>
+                <i class="fa-solid fa-caret-down"></i>
+              </div>
+              <div class="category_nav_list">
+                <a href="#">Top 10 Offers</a>
+                <a href="#">Electronics & Digita</a>
+                <a href="#">Phones & Tablet</a>
+                <a href="#">Fashion & Clothings</a>
+                <a href="#">Television & Monitor</a>
+                <a href="#">Jewelry & Watches</a>
+                <a href="#">Toys & Hobbies</a>
+              </div>
+            </div>
+            <ul class="nav_links">
+              <span onclick="open_menu()" class="close_menu"
+                ><i class="fa-regular fa-circle-xmark"></i
+              ></span>
+
+              <li class="active"><a href="index.html">Home</a></li>
+              <li><a href="#">About</a></li>
+              <li><a href="#">Accesories</a></li>
+              <li><a href="#">Blog</a></li>
+              <li><a href="#">Contact</a></li>
+            </ul>
+          </nav>
+          <div class="login_signup btns">
+            <a href="#" class="btn"
+              >Login
+              <i
+                class="fa-solid fa-right-to-bracket"
+                style="color: #7b7b7b"
+                ;
+              ></i
+            ></a>
+            <a href="#" class="btn"
+              >Sign Up
+              <i class="fa-solid fa-user-plus" style="color: #7b7b7b" ;></i
+            ></a>
+          </div>
+        </div>
+      </div>
+    </header>
+    <section class="checkout">
+      <form
+        id="form_contact"
+        method="post"
+        action="https://script.google.com/macros/s/AKfycbyi6donJ1dcL4lVv43rhawPGG8D6SFqZ-W8819Sh2ghmqlnqt8HlZiQgo4BE7_oZHNj/exec"
+      >
+        <input type="hidden" id="items" name="items" />
+        <input type="hidden" id="total_price" name="Total Price" />
+        <input type="hidden" id="count_items" name="Count Items" />
+        <div class="container">
+          <div class="order_sumary">
+            <h1>Order Sumary</h1>
+            <div class="items" id="checkout_items"></div>
+            <div class="bottom_sumary">
+              <div class="shop_table">
+                <p>Subtotal :</p>
+                <span class="subtotal_checkout">$325.00</span>
+              </div>
+              <div class="shop_table">
+                <p>Shipping :</p>
+                <span class="">$20.00</span>
+              </div>
+              <div class="shop_table">
+                <p>Total :</p>
+                <span class="total_checkout">$325.00</span>
+              </div>
+              <div class="button_div">
+                <button type="submit">Place Order</button>
+              </div>
+            </div>
+          </div>
+          <div class="input_info">
+            <div class="address">
+              <h2>Delivery Address</h2>
+              <div class="inputs">
+                <label for="">Email</label>
+                <input
+                  type="email"
+                  placeholder="Enter Your Email"
+                  name="Email"
+                  required
+                />
+                <label for="">Name</label>
+                <input
+                  type="text"
+                  placeholder="Enter Your Name"
+                  name="Name"
+                  required
+                />
+                <label for="">Address</label>
+                <input
+                  type="text"
+                  placeholder="Enter Your Address"
+                  name="Address"
+                  required
+                />
+                <label for="">Phone</label>
+                <input
+                  type="number"
+                  placeholder="Enter Your Phone"
+                  name="Phone"
+                  required
+                />
+              </div>
+            </div>
+            <div class="coupon">
+              <h2>Coupon Code</h2>
+              <div class="inputs">
+                <label for="">Coupon Code</label>
+                <input type="text" placeholder="Enter Your Coupon Code" />
+              </div>
+              <div class="btn_coupon">
+                <button>Apply Coupon</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <footer>
+      <div class="container">
+        <div class="big_row">
+          <img class="logo_footer" src="/img/images.png" alt="" />
+          <p>
+            Lorem ipsum dolor sit amet consectetur adipisicing elit. Deleniti,
+            facilis.
+          </p>
+          <div class="icon_footer">
+            <a href="#"><i class="fa-solid fa-phone"></i></a>
+            <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+          </div>
+        </div>
+        <div class="row">
+          <h4>Find It Fast</h4>
+          <div class="links">
+            <a href="#"
+              ><i class="fa-solid fa-caret-right"></i> Laptops & Computers
+            </a>
+            <a href="#"
+              ><i class="fa-solid fa-caret-right"></i> Smart Phones & Tablets</a
+            >
+            <a href="#"><i class="fa-solid fa-caret-right"></i> TV & Audio</a>
+            <a href="#"><i class="fa-solid fa-caret-right"></i> Appliances</a>
+            <a href="#"
+              ><i class="fa-solid fa-caret-right"></i> Jewelry & Watches</a
+            >
+          </div>
+        </div>
+        <div class="row">
+          <h4>Quick Links</h4>
+          <div class="links">
+            <a href="#"
+              ><i class="fa-solid fa-caret-right"></i> Your Account
+            </a>
+            <a href="#"
+              ><i class="fa-solid fa-caret-right"></i> Returns & Exchanges</a
+            >
+            <a href="#"
+              ><i class="fa-solid fa-caret-right"></i> Shipping & Delivery</a
+            >
+            <a href="#"
+              ><i class="fa-solid fa-caret-right"></i> Estimated Delivery
+              Time</a
+            >
+            <a href="#"
+              ><i class="fa-solid fa-caret-right"></i> Purchase Hisotry</a
+            >
+          </div>
+        </div>
+        <div class="row">
+          <h4>Service Us</h4>
+          <div class="links">
+            <a href="#"
+              ><i class="fa-solid fa-caret-right"></i> Support Center</a
+            >
+            <a href="#"
+              ><i class="fa-solid fa-caret-right"></i> Term & Conditions</a
+            >
+            <a href="#"
+              ><i class="fa-solid fa-caret-right"></i> Privacy Policy</a
+            >
+            <a href="#"><i class="fa-solid fa-caret-right"></i> Help</a>
+            <a href="#"><i class="fa-solid fa-caret-right"></i> FAQS</a>
+          </div>
+        </div>
+      </div>
+      <div class="bottom_footer">
+        <div class="container">
+          <p>&copy; <span>A&S Store .</span> All Right Reserved.</p>
+          <div class="payment_img">
+            <img src="/img/payment_method.png" alt="" />
+          </div>
+        </div>
+      </div>
+    </footer>
+    <!-- file js -->
+
+    <script src="/index.js"></script>
+    <script src="/submit_checkout.js"></script>
+  </body>
+</html>
